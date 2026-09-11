@@ -341,7 +341,7 @@ async def create_setup_intent(si_payload: SetupIntentRequest):
     try:
         email = validate_email(si_payload.email, check_deliverability=False).email
     except EmailNotValidError as exc:
-        logger.error("Email is not valid: {si_payload.email}")
+        logger.error(f"Email is not valid: {si_payload.email}")
         raise HTTPException(
             status_code=HTTPStatus.BAD_REQUEST, detail="Correct email is required"
         ) from exc
