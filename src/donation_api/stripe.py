@@ -432,7 +432,7 @@ async def webhook_received(
     """Single Stripe webhook handler responding for all event"""
     client_host = request.client.host if request.client else ""
     if not can_send_webhook(client_host):
-        logger.error(f"Not from a Strip Webhook IP: {client_host}")
+        logger.error(f"Not from a Stripe Webhook IP: {client_host}")
         raise HTTPException(
             status_code=HTTPStatus.FORBIDDEN, detail="Not from a Strip Webhook IP"
         )
